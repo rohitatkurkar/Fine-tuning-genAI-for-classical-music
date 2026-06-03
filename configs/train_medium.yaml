@@ -1,0 +1,44 @@
+# configs/train_medium.yaml
+# ─────────────────────────────────────────────────────────────
+# Adapter fine-tuning config for MusicGen-medium (1.5B params)
+# Recommended GPU: A100 80 GB  |  or 2× A100 40 GB with DDP
+# Expect ~18–24 h on a single A100 40 GB
+# ─────────────────────────────────────────────────────────────
+
+run_name: "raga-adapter-medium-v1"
+seed: 42
+
+model_name: "facebook/musicgen-medium"
+
+adapter_target:     "ff"
+adapter_bottleneck: 64        # larger bottleneck for the bigger model
+adapter_dropout:    0.10
+
+num_epochs:   15
+batch_size:   2
+val_batch_size: 1
+grad_accumulation_steps: 8   # effective batch = 16
+lr:           5.0e-5          # slightly lower for the larger model
+weight_decay: 0.01
+grad_clip:    1.0
+warmup_steps: 300
+use_amp:      true
+
+data:
+  train_manifest:   "data/manifests/train.csv"
+  val_manifest:     "data/manifests/val.csv"
+  sample_rate:      32000
+  segment_seconds:  10.0
+  cfg_dropout:      0.10
+num_workers: 4
+
+sample_every_epochs: 5
+sample_prompts:
+  - "Raga Yaman, sitar, vilambit laya, evening, Hindustani, peaceful"
+  - "Raga Darbari Kanada, late night, sitar, serious, majestic"
+  - "Raga Shankarabharanam, Carnatic, veena, afternoon, joyful"
+
+output_dir: "outputs/medium_v1"
+
+use_wandb:      false
+wandb_project:  "musicgen-raga-finetune"

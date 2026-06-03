@@ -1,0 +1,44 @@
+# eval_prompts.txt
+# 24 evaluation prompts across 8 ragas (3 prompts per raga)
+# Format: one prompt per line; lines starting with # are ignored
+# Used by: generate.py --mode batch / raga_sweep / compare
+
+# ── Raga Yaman (Hindustani, evening) ─────────────────────────
+Raga Yaman, sitar, vilambit laya, evening, Hindustani, peaceful, romantic
+Raga Yaman, sarod, madhya laya, Hindustani, meditative
+Raga Yaman, sitar, tabla, evening, drut laya, expressive
+
+# ── Raga Bhairav (Hindustani, dawn) ──────────────────────────
+Raga Bhairav, sitar, alap, dawn, devotional, Hindustani, serene
+Raga Bhairav, sarangi, vilambit laya, morning, Hindustani
+Raga Bhairav, bansuri, flute, sunrise, meditative, peaceful
+
+# ── Raga Bhairavi (Hindustani, morning) ──────────────────────
+Raga Bhairavi, sarangi, morning, Hindustani, melancholic, slow alap
+Raga Bhairavi, sitar, vilambit laya, devotional, emotional
+Raga Bhairavi, tabla, sitar, drut laya, Hindustani, expressive
+
+# ── Raga Darbari Kanada (Hindustani, late night) ─────────────
+Raga Darbari Kanada, sitar, late night, Hindustani, serious, majestic
+Raga Darbari Kanada, sarod, vilambit laya, midnight, profound
+Raga Darbari Kanada, tabla sitar, madhya laya, Hindustani, regal
+
+# ── Raga Shankarabharanam (Carnatic, afternoon) ──────────────
+Raga Shankarabharanam, veena, Carnatic, afternoon, joyful, grand
+Raga Shankarabharanam, violin, Carnatic, classical, devotional
+Raga Shankarabharanam, mridangam, veena, Carnatic, afternoon, festive
+
+# ── Raga Kalyani (Carnatic, evening) ─────────────────────────
+Raga Kalyani, veena, Carnatic, evening, devotional, bright
+Raga Kalyani, violin, flute, Carnatic, peaceful, serene
+Raga Kalyani, mridangam, veena, Carnatic, evening, concert
+
+# ── Raga Hamsadhwani (Carnatic, evening) ─────────────────────
+Raga Hamsadhwani, flute, Carnatic, evening, cheerful, auspicious
+Raga Hamsadhwani, violin, Carnatic, light, bright, joyful
+Raga Hamsadhwani, veena, Carnatic, evening, pentatonic, graceful
+
+# ── Raga Charukesi (Carnatic, any time) ──────────────────────
+Raga Charukesi, veena, Carnatic, melancholic, romantic, expressive
+Raga Charukesi, violin, Carnatic, emotional, lyrical
+Raga Charukesi, mridangam, veena, Carnatic, concert, classical

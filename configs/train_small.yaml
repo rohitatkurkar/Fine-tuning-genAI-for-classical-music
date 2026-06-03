@@ -1,0 +1,52 @@
+# configs/train_small.yaml
+# ─────────────────────────────────────────────────────────────
+# Adapter fine-tuning config for MusicGen-small (300M params)
+# Recommended GPU: A100 (40 GB) ~7 h  |  T4 (16 GB) ~20 h
+# ─────────────────────────────────────────────────────────────
+
+# ── Run identity ─────────────────────────────────────────────
+run_name: "raga-adapter-small-v1"
+seed: 42
+
+# ── Model ────────────────────────────────────────────────────
+model_name: "facebook/musicgen-small"   # 300M base model
+
+# ── Adapter settings ─────────────────────────────────────────
+adapter_target:     "ff"      # attribute name of FFN in each transformer layer
+adapter_bottleneck: 32        # bottleneck rank (16 = fewer params, 64 = more expressive)
+adapter_dropout:    0.10      # dropout inside adapter MLP
+
+# ── Training ─────────────────────────────────────────────────
+num_epochs:   20
+batch_size:   4               # per-GPU batch size; effective batch = batch_size × grad_accum
+val_batch_size: 2
+grad_accumulation_steps: 4   # effective batch = 16
+lr:           1.0e-4
+weight_decay: 0.01
+grad_clip:    1.0
+warmup_steps: 200
+use_amp:      true            # bfloat16 on A100; float16 on T4
+
+# ── Data ─────────────────────────────────────────────────────
+data:
+  train_manifest:   "data/manifests/train.csv"
+  val_manifest:     "data/manifests/val.csv"
+  sample_rate:      32000
+  segment_seconds:  10.0
+  cfg_dropout:      0.10      # blank text condition 10% of the time (enables CFG at inference)
+num_workers: 4
+
+# ── Generation (qualitative samples during training) ─────────
+sample_every_epochs: 5
+sample_prompts:
+  - "Raga Yaman, sitar, vilambit laya, evening, Hindustani, peaceful"
+  - "Raga Bhairav, dawn raga, sitar, alap, devotional"
+  - "Raga Bhairavi, morning, sarangi, melancholic"
+  - "Raga Hamsadhwani, Carnatic, violin, evening, auspicious"
+
+# ── Output ───────────────────────────────────────────────────
+output_dir: "outputs/small_v1"
+
+# ── Logging ──────────────────────────────────────────────────
+use_wandb:      false          # set true and add WANDB_API_KEY env variable
+wandb_project:  "musicgen-raga-finetune"

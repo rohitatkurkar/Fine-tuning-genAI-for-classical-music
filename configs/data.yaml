@@ -1,0 +1,23 @@
+# configs/data.yaml
+# ─────────────────────────────────────────────────────────────
+# Pre-processing configuration for Saraga + NSynth pipeline
+# ─────────────────────────────────────────────────────────────
+
+# Input
+raw_audio_dir:    "data/raw/saraga"
+saraga_meta_json: "data/raw/saraga/metadata.json"   # optional; for rich prompt construction
+
+# Output
+processed_dir:    "data/processed"
+token_dir:        "data/tokens"
+manifest_dir:     "data/manifests"
+
+# Audio parameters
+model_name:       "facebook/musicgen-small"
+sample_rate:      32000         # MusicGen native sample rate
+segment_seconds:  10.0          # chunk length in seconds
+hop_seconds:      null          # null = non-overlapping chunks (saves disk space)
+
+# Train / val split
+val_fraction: 0.20              # 20% held out for validation
+shuffle_seed: 42

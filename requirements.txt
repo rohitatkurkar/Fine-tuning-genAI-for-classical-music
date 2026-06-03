@@ -1,0 +1,53 @@
+# requirements.txt
+# ─────────────────────────────────────────────────────────────
+# Core dependencies for musicgen-raga-finetune
+# Python 3.10+ required
+# ─────────────────────────────────────────────────────────────
+
+# AudioCraft (includes MusicGen + EnCodec)
+# Install from source — PyPI version may be outdated
+# git+https://github.com/facebookresearch/audiocraft
+
+# PyTorch — install the CUDA version matching your driver from pytorch.org
+# Example for CUDA 12.1:
+# torch==2.2.0+cu121  (from https://download.pytorch.org/whl/cu121)
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# Audio processing
+librosa>=0.10.1
+soundfile>=0.12.1
+audioread>=3.0.0
+
+# Data & numerics
+numpy>=1.24.0
+scipy>=1.11.0
+pandas>=2.0.0
+
+# Config & CLI
+pyyaml>=6.0
+tqdm>=4.66.0
+
+# Visualisation (for notebooks)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Experiment tracking (optional — set use_wandb: true in config to enable)
+wandb>=0.16.0
+
+# Jupyter notebooks
+jupyterlab>=4.0.0
+ipywidgets>=8.0.0
+ipython>=8.0.0
+
+# Code quality
+black>=23.0.0
+isort>=5.12.0
+
+# ─────────────────────────────────────────────────────────────
+# Install AudioCraft separately after the above:
+#   pip install 'git+https://github.com/facebookresearch/audiocraft'
+#
+# GPU-specific torch install (recommended):
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+# ─────────────────────────────────────────────────────────────

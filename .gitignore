@@ -1,0 +1,86 @@
+# .gitignore
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# ── Virtual environments ──────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Data (large binary files — track manifests only) ─────────
+data/raw/
+data/processed/
+data/tokens/
+
+# Keep manifests and configs in version control
+!data/manifests/
+data/manifests/*.csv        # actual manifests are generated locally; track .gitkeep only
+data/manifests/.gitkeep
+
+# ── Model weights & checkpoints ───────────────────────────────
+outputs/checkpoints/
+outputs/training_samples/
+outputs/generated/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+
+# Keep outputs structure
+!outputs/.gitkeep
+!outputs/samples/.gitkeep
+
+# ── Audio samples (generated) ─────────────────────────────────
+outputs/samples/pretrained/
+outputs/samples/finetuned/
+outputs/samples/cfg_sweep/
+outputs/samples/raga_sweep/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Keep a placeholder for the samples directory
+!outputs/samples/.gitkeep
+
+# ── Weights & Biases ──────────────────────────────────────────
+wandb/
+
+# ── macOS ─────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── IDEs ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Environment variables ─────────────────────────────────────
+.env
+.env.local
+
+# ── Misc ──────────────────────────────────────────────────────
+*.log
+*.tmp
+tmp/
+temp/
